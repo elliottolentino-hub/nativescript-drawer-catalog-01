@@ -1,0 +1,10 @@
+<RadSideDrawer #drawer>
+  <StackLayout tkDrawerContent class="p-16">
+    <Label text="Menú" class="h2 mb-12"></Label>
+    <Button text="Catálogo" (tap)="irACatalogo()" class="drawer-item"></Button>
+  </StackLayout>
+
+  <StackLayout tkMainContent>
+    <page-router-outlet></page-router-outlet>
+  </StackLayout>
+</RadSideDrawer>
