@@ -1,0 +1,11 @@
+<ActionBar title="Catálogo"></ActionBar>
+
+<StackLayout class="p-16">
+  <Label *ngIf="etiquetaAndroid" [text]="etiquetaAndroid" class="estado-so"></Label>
+
+  <StackLayout *ngFor="let item of items" class="card-item">
+    <Label [text]="item.titulo" class="titulo"></Label>
+    <Label [text]="item.descripcion" class="descripcion"></Label>
+    <Button text="Ver detalle" [nsRouterLink]="['/catalog/detalle', item.id]"></Button>
+  </StackLayout>
+</StackLayout>
