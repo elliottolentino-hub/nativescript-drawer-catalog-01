@@ -1,21 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { isAndroid } from '@nativescript/core';
 import { CatalogService, ItemCatalogo } from '../catalog.service';
 
 @Component({
-  selector: 'ns-item-detail',
-  templateUrl: './item-detail.component.html',
+  selector: 'ns-item-list',
+  templateUrl: './item-list.component.html',
+  styleUrls: ['./item-list.component.css'],
 })
-export class ItemDetailComponent implements OnInit {
-  item?: ItemCatalogo;
+export class ItemListComponent implements OnInit {
+  items: ItemCatalogo[] = [];
+  etiquetaAndroid?: string;
 
-  constructor(
-    private route: ActivatedRoute,
-    private catalogService: CatalogService
-  ) {}
+  constructor(private catalogService: CatalogService) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.item = this.catalogService.obtenerItemPorId(id);
+    this.items = this.catalogService.obtenerItems();
+
+    if (isAndroid) {
+      this.etiquetaAndroid = 'Ejecutándose en Android';
+    }
   }
 }
