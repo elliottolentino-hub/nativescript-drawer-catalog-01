@@ -1,1 +1,11 @@
+<ActionBar title="Detalle del elemento">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout *ngIf="item" class="p-4">
+    <Label [text]="item.nombre" class="h2 font-weight-bold m-b-4"></Label>
+    <Label [text]="item.descripcion" class="body" textWrap="true"></Label>
+  </StackLayout>
+</ScrollView>
 
