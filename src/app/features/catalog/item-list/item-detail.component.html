@@ -1,0 +1,8 @@
+<ActionBar title="Detalle"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-4">
+    <Label *ngIf="item?.nombre" [text]="item.nombre" class="h2 font-weight-bold m-b-4"></Label>
+    <Label *ngIf="item?.descripcion" [text]="item.descripcion" class="body" textWrap="true"></Label>
+  </StackLayout>
+</ScrollView>
